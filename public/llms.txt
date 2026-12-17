@@ -1,24 +1,28 @@
 # J Abhiram Reddy
 
-> Software Development Engineer with around 3 years building and operating production systems. Former founding engineer at Vectorsoft and current independent AI Trainer & LLM Evaluator at Outlier.
+> Software Development Engineer with around 3 years of experience building production full-stack applications, multi-tenant backend APIs, and AWS infrastructure. Founding engineer at Vectorsoft owning Next.js/React, healthcare pipelines, third-party integrations (Stedi, Availity, Auth0 Guardian, AWS S3/Cognito), and open-source contributions. Currently an independent AI Trainer & LLM Evaluator at Outlier.
 
 ## Primary Links
 - [Portfolio Website](https://j-abhiram-reddy-portfolio.netlify.app/): Main Developer Portfolio & Work
 - [PDF Resume](https://j-abhiram-reddy-portfolio.netlify.app/J_Abhiram_Reddy_Resume.pdf): Full Resume PDF Document
 - [LinkedIn Profile](https://linkedin.com/in/j-abhiram-reddy): Professional Work & Connections
-- [GitHub Profile](https://github.com/jabhiramreddy-code): Open Source Code Repositories
+- [GitHub Profile](https://github.com/jabhiramreddy-code): Open Source Code Repositories & Daily Contributions
 - [LeetCode Profile](https://leetcode.com/J_Abhiram_reddy/): Competitive Programming & Data Structures
 - [Twitter / X Profile](https://twitter.com/jabhiramrrun3): Software Engineering Posts & Updates
 
 ## Core Technical Stack
+- Programming Languages: TypeScript, JavaScript, Python, SQL
+- Frontend & UI: Next.js (SSR / SSG), React, Responsive Web Design, Core Web Vitals, HTML5 / CSS3, State Management
+- Backend & Frameworks: Node.js, Elysia (Bun), Express.js, FastAPI, Flask, REST APIs, WebSockets
+- Databases & Caching: PostgreSQL, MongoDB, Redis, MySQL, DynamoDB
+- Cloud & DevOps: AWS (S3, Cognito, ECS, ALB, EC2, CloudFront, Route 53), SST (IaC), Docker, CI/CD, Linux
+- Integrations & Security: Stedi, Availity (Claims & Eligibility), Auth0 Guardian (Push MFA), Okta, RBAC, OAuth 2.0, JWT, HL7 FHIR, HIPAA
 - AI Code Evaluation: AI-generated code correctness, instruction adherence, edge-case handling, model response comparison, structured technical feedback
-- Languages: TypeScript, JavaScript, Python, SQL
-- Frontend: React, Next.js (SSR / SSG), responsive web design, Core Web Vitals, HTML5, CSS3, state management
-- Backend & Cloud: Node.js, FastAPI, Flask, Express.js, Elysia (Bun), AWS (ECS, ALB, EC2, S3, CloudFront, Route 53, HealthLake), Docker, SST, REST APIs, Microservices
-- Databases & Caching: PostgreSQL, MySQL, MongoDB, DynamoDB, Redis
-- Integration & Security: Auth0 / Okta, RBAC, MFA, TLS encryption in transit, AES-256 encryption at rest, audit logging, PHI de-identification, HIPAA, HL7 FHIR
 
 ## Experience
-- Outlier | Independent Contractor: AI Trainer & LLM Evaluator - Coding, Jun 2026 - Present, Remote. Evaluate AI-generated code, compare model responses, and provide structured technical feedback.
-- Vectorsoft: Software Development Engineer, Feb 2024 - Aug 2026, Hyderabad. Founding engineer responsible for full-stack applications, multi-tenant microservices, AWS infrastructure, healthcare data pipelines, and migration from AWS HealthLake and DynamoDB to MongoDB with a FHIR-aligned data model. Reduced database load by 50% and held API latency under 100ms.
-- Self-Employed: Freelance Software Engineer, Sep 2023 - Jan 2024, Remote. Built the Python/Flask backend for openstudyai.com, implemented Redis rate limiting and session caching, and reduced monthly AWS spend by 20%.
+- Outlier | Independent Contractor: AI Trainer & LLM Evaluator — Coding, Jun 2026 — Present, Remote. Evaluate AI-generated code for correctness, instruction adherence, and edge-case handling; compare model responses and deliver structured feedback.
+- Vectorsoft: Software Development Engineer, Feb 2024 — Aug 2026, Hyderabad, India. Founding engineer owning end-to-end architecture, Next.js/React apps, modular monolithic multi-tenant backend, Stedi and Availity healthcare API integrations, Auth0 Guardian/Okta/AWS Cognito security, HealthLake/DynamoDB to MongoDB migration, Redis caching (50% DB load reduction, <100ms latency), and AWS infrastructure.
+- Self-Employed: Freelance Software Engineer, Sep 2023 — Jan 2024, Remote. Built and deployed the Python/Flask and AWS backend for openstudyai.com, added Redis rate limiting and session caching, and reduced monthly AWS spend by 20%.
+
+## Open Source Contributions
+- GitHub (@jabhiramreddy-code), Nov 2026 — Present: Authored and merged pull requests in a TypeScript AI agents platform, fixing backend A2A task streaming/outcome preservation, concurrent Kanban card edits, and provider capability enforcement; improved storage factory test reliability using real AWS S3 integration (S3Storage) and shipped admin/settings UI updates.

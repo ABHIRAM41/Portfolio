@@ -175,7 +175,7 @@ const ExperienceCard = ({ exp, isLast }) => {
 // Highlights key metrics, outcomes and roles in bullet points
 function highlightKeyMetrics(text) {
   return text.replace(
-    /\b(founding engineer|RAG|70%|1-6 days|99\.9% uptime|under 100ms|50%|20%|AES-256|HL7 FHIR|SSO)\b/gi,
+    /\b(founding engineer|Stedi|Availity|Auth0 Guardian|AWS Cognito|under 100ms|50%|20%|AES-256|HL7 FHIR|HIPAA)\b/gi,
     '<strong style="color: var(--text-primary); font-weight: 600;">$1</strong>'
   );
 }

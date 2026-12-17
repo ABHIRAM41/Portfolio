@@ -1,18 +1,30 @@
-import React, { useEffect, useRef, useCallback } from "react";
+import { useEffect, useRef, useCallback, useState } from "react";
 import Typewriter from "typewriter-effect";
 import { personalInfo, socialLinks } from "../../constants/data";
 import IconLink from "../ui/IconLink";
 import Button from "../ui/Button";
 import { IoMdDownload } from "react-icons/io";
-import { IoArrowDown } from "react-icons/io5";
+import { IoArrowDown, IoCheckmark, IoCopyOutline } from "react-icons/io5";
+import { scrollToSection } from "../../utils/scrollToSection";
 
 const Hero = () => {
   const canvasRef = useRef(null);
   const animIdRef = useRef(null);
   const resizeTimerRef = useRef(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      window.location.href = `mailto:${personalInfo.email}`;
+    }
+  }, []);
 
   const scrollToAbout = useCallback(() => {
-    document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+    scrollToSection("about");
   }, []);
 
   useEffect(() => {
@@ -80,9 +92,8 @@ const Hero = () => {
       id="hero"
       style={{
         position: "relative",
-        // 100svh = viewport minus iOS Safari browser chrome; fallback to 100vh
+        // 100svh minimum avoids clipping on short laptop viewports while staying full-height on tall screens
         minHeight: "100svh",
-        height: "100svh",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -119,7 +130,7 @@ const Hero = () => {
           position: "relative",
           zIndex: 1,
           textAlign: "center",
-          padding: "100px clamp(1.25rem, 5vw, 3rem) 20px", // top pad clears fixed navbar comfortably
+          padding: "104px clamp(1.25rem, 5vw, 3rem) 72px", // clears navbar and bottom scroll cue
           maxWidth: "850px",
           width: "100%",
           animation: "heroFadeIn 0.8s ease both",
@@ -184,6 +195,38 @@ const Hero = () => {
           >
             📍 Hyderabad, India
           </div>
+
+          {/* Quick copy email pill */}
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            aria-label="Copy email address"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              background: copiedEmail ? "rgba(56, 189, 248, 0.12)" : "rgba(255, 255, 255, 0.03)",
+              border: copiedEmail ? "1px solid rgba(56, 189, 248, 0.4)" : "1px solid var(--border-card)",
+              borderRadius: "var(--radius-full)",
+              padding: "6px 14px",
+              fontSize: "0.78rem",
+              color: copiedEmail ? "var(--accent-secondary)" : "var(--text-secondary)",
+              fontWeight: 500,
+              transition: "all var(--transition-fast)",
+            }}
+          >
+            {copiedEmail ? (
+              <>
+                <IoCheckmark size={14} aria-hidden="true" />
+                Copied email
+              </>
+            ) : (
+              <>
+                <IoCopyOutline size={13} aria-hidden="true" />
+                {personalInfo.email}
+              </>
+            )}
+          </button>
         </div>
 
         {/* H1 — primary SEO heading */}
@@ -331,7 +374,7 @@ const Hero = () => {
         }
         /* iOS Safari SVH fallback */
         @supports not (min-height: 100svh) {
-          #hero { min-height: 100vh; height: 100vh; }
+          #hero { min-height: 100vh; }
         }
       `}</style>
     </section>

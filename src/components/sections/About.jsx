@@ -1,10 +1,10 @@
-import React from "react";
-import { personalInfo, socialLinks, education } from "../../constants/data";
+import { socialLinks, education } from "../../constants/data";
 import SectionWrapper from "../ui/SectionWrapper";
 import SectionTitle from "../ui/SectionTitle";
 import IconLink from "../ui/IconLink";
 import Badge from "../ui/Badge";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
+import { scrollToSection } from "../../utils/scrollToSection";
 
 const About = () => {
   const { ref: imgRef } = useScrollReveal({ threshold: 0.2 });
@@ -21,14 +21,7 @@ const About = () => {
     <SectionWrapper id="about" alternate>
       <SectionTitle title="About Me" accentWord="Me" />
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-          gap: "3rem",
-          alignItems: "start",
-        }}
-      >
+      <div className="about-grid">
         {/* Left — Avatar + Stats */}
         <div ref={imgRef} className="reveal-left">
           {/* Avatar card with subtle glass glow */}
@@ -97,7 +90,7 @@ const About = () => {
                 letterSpacing: "0.04em",
               }}
             >
-              🚀 <span style={{ color: "var(--text-primary)", fontWeight: 600 }}>Full-Stack & AI Evaluation</span>
+              🚀 <span style={{ color: "var(--text-primary)", fontWeight: 600 }}>Full-Stack · AWS · Open Source</span>
             </div>
           </div>
 
@@ -150,10 +143,9 @@ const About = () => {
             As a{" "}
             <span style={{ color: "var(--accent-primary)", fontWeight: 500 }}>founding engineer</span>{" "}
             at <span style={{ color: "var(--text-primary)", fontWeight: 500 }}>Vectorsoft</span>, I owned
-            the Next.js/React frontend, backend APIs, AWS infrastructure, and healthcare data pipelines
-            for a multi-tenant platform built on a modular monolithic architecture. I also migrated data
-            from AWS HealthLake and DynamoDB to MongoDB
-            while preserving a FHIR-aligned data model.
+            end-to-end architecture, Next.js/React apps, multi-tenant backend APIs, AWS cloud
+            infrastructure, and healthcare integrations (Stedi, Availity, Auth0 Guardian, AWS S3/Cognito).
+            I also migrated AWS HealthLake and DynamoDB to MongoDB while preserving a FHIR-aligned data model.
           </p>
 
           <p
@@ -164,12 +156,63 @@ const About = () => {
               marginBottom: "2rem",
             }}
           >
-            I currently work with Outlier as an independent AI Trainer &amp; LLM Evaluator, checking
-            AI-generated code for correctness, instruction adherence, and edge cases. My engineering work
-            reduced database load by 50%, kept API latency under 100ms, and cut freelance AWS costs by 20%.
-            I also sharpen my problem-solving through coding contests and LeetCode.
+            I currently work with Outlier as an independent AI Trainer &amp; LLM Evaluator, and actively
+            contribute to TypeScript &amp; full-stack open-source projects on GitHub (TypeScript AI
+            agents platform). My engineering work cut database load by 50%, held API latency under
+            100ms, and reduced freelance AWS costs by 20%.
           </p>
 
+
+            {/* Focus pillars */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
+              gap: "0.75rem",
+              marginBottom: "1.75rem",
+            }}
+          >
+            {[
+              { title: "Full-Stack & Multi-Tenant", detail: "Next.js, React, Node.js, Bun" },
+              { title: "AWS & Healthcare Data", detail: "S3, Cognito, ECS, HL7 FHIR, HIPAA" },
+              { title: "Open Source & AI Eval", detail: "Merged PRs, TypeScript, LLMs", href: "#github" },
+            ].map((pillar) => (
+              <div
+                key={pillar.title}
+                style={{
+                  padding: "0.85rem 1rem",
+                  borderRadius: "var(--radius-sm)",
+                  background: "rgba(255, 255, 255, 0.025)",
+                  border: "1px solid var(--border-card)",
+                }}
+              >
+                <div style={{ fontSize: "0.82rem", fontWeight: 600, color: "var(--text-primary)", marginBottom: "2px" }}>
+                  {pillar.title}
+                </div>
+                <div style={{ fontSize: "0.74rem", color: "var(--text-muted)" }}>
+                  {pillar.detail}
+                </div>
+                {pillar.href && (
+                  <a
+                    href={pillar.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection("github");
+                    }}
+                    style={{
+                      display: "inline-block",
+                      marginTop: "6px",
+                      fontSize: "0.72rem",
+                      fontWeight: 600,
+                      color: "#39d353",
+                    }}
+                  >
+                    Daily GitHub activity ↓
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
 
           {/* Education card */}
           {education.map((edu) => (

@@ -34,6 +34,7 @@ const Button = ({
   className = "",
   style = {},
   type = "button",
+  ...rest
 }) => {
   const sizes = {
     sm: { fontSize: "0.8rem", padding: "8px 18px", gap: "6px" },
@@ -121,6 +122,7 @@ const Button = ({
         style={baseStyle}
         className={className}
         {...hoverHandlers}
+        {...rest}
       >
         {content}
       </a>
@@ -135,6 +137,7 @@ const Button = ({
       style={baseStyle}
       className={className}
       {...hoverHandlers}
+      {...rest}
     >
       {content}
     </button>

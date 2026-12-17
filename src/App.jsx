@@ -7,12 +7,13 @@ import "./index.css";
 // Hero + NavBar load eagerly (above the fold / critical path).
 // Everything else is code-split and only fetched when React renders it,
 // giving a faster First Contentful Paint (FCP) and Largest Contentful Paint (LCP).
-const About       = lazy(() => import("./components/sections/About"));
-const Experience  = lazy(() => import("./components/sections/Experience"));
-const Skills      = lazy(() => import("./components/sections/Skills"));
-const Achievements = lazy(() => import("./components/sections/Achievements"));
-const Contact     = lazy(() => import("./components/sections/Contact"));
-const Footer      = lazy(() => import("./components/sections/Footer"));
+const About          = lazy(() => import("./components/sections/About"));
+const Experience     = lazy(() => import("./components/sections/Experience"));
+const Skills         = lazy(() => import("./components/sections/Skills"));
+const GitHubActivity = lazy(() => import("./components/sections/GitHubActivity"));
+const Achievements   = lazy(() => import("./components/sections/Achievements"));
+const Contact        = lazy(() => import("./components/sections/Contact"));
+const Footer         = lazy(() => import("./components/sections/Footer"));
 
 // Minimal inline fallback — no layout shift, no spinner flash for fast connections
 const SectionFallback = () => (
@@ -57,6 +58,10 @@ function App() {
 
         <Suspense fallback={<SectionFallback />}>
           <Experience />
+        </Suspense>
+
+        <Suspense fallback={<SectionFallback />}>
+          <GitHubActivity />
         </Suspense>
 
         <Suspense fallback={<SectionFallback />}>

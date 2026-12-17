@@ -6,6 +6,7 @@ import { IoMenu, IoClose } from "react-icons/io5";
 import Button from "../ui/Button";
 
 import Logo from "../ui/Logo";
+import { scrollToSection } from "../../utils/scrollToSection";
 
 const NavBar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -22,15 +23,27 @@ const NavBar = () => {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  // Prevent body scroll when mobile menu is open
+  // Prevent body scroll when mobile menu or resume modal is open
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    document.body.style.overflow = menuOpen || resumeOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
-  }, [menuOpen]);
+  }, [menuOpen, resumeOpen]);
+
+  // Close mobile menu or resume modal on Escape key
+  useEffect(() => {
+    if (!menuOpen && !resumeOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        setResumeOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen, resumeOpen]);
 
   const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    scrollToSection(id);
     setMenuOpen(false);
   };
 
@@ -241,6 +254,9 @@ const NavBar = () => {
       {/* Resume Modal */}
       {resumeOpen && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Resume Preview"
           style={{
             position: "fixed",
             inset: 0,
@@ -293,11 +309,34 @@ const NavBar = () => {
                 </button>
               </div>
             </div>
-            <embed
+            <iframe
               src={personalInfo.resumePdf}
-              type="application/pdf"
-              style={{ width: "100%", flex: 1, minHeight: "70vh" }}
+              title="J Abhiram Reddy Resume PDF"
+              style={{ width: "100%", flex: 1, minHeight: "70vh", border: "none", background: "#0f172a" }}
             />
+            <div
+              style={{
+                padding: "0.65rem 1.5rem",
+                borderTop: "1px solid var(--border-card)",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: "0.5rem",
+                fontSize: "0.78rem",
+                color: "var(--text-muted)",
+              }}
+            >
+              <span>PDF preview unavailable on some mobile browsers.</span>
+              <a
+                href={personalInfo.resumePdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: "var(--accent-secondary)", fontWeight: 500 }}
+              >
+                Open PDF in new tab →
+              </a>
+            </div>
           </div>
         </div>
       )}

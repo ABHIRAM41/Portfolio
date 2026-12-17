@@ -11,13 +11,14 @@ export const personalInfo = {
   location: "Hyderabad, Telangana, India",
   email: "jabhiramreddy.work@gmail.com",
   phone: "+91-9390712822",
+  githubUsername: "jabhiramreddy-code",
   summary:
-    "Software Development Engineer with around 3 years of experience building and operating production systems. Founding engineer at a healthcare-data startup, owning Next.js/React responsive web applications, backend APIs powering a multi-tenant platform built on a modular monolithic architecture, AWS cloud infrastructure, and healthcare data pipelines end to end.",
+    "Software Development Engineer with around 3 years of experience building production full-stack applications, multi-tenant backend APIs, and AWS infrastructure. Founding engineer at a healthcare-data startup owning Next.js/React, healthcare pipelines, third-party integrations (Stedi, Availity, Auth0 Guardian, AWS S3/Cognito), and open-source contributions.",
   typewriterRoles: [
     "Software Development Engineer",
     "AI Trainer & LLM Evaluator",
-    "Full-Stack Engineer",
-    "AWS Infrastructure Engineer",
+    "Full-Stack & AWS Engineer",
+    "Open Source Contributor",
   ],
   resumePdf: "/J_Abhiram_Reddy_Resume.pdf",
 };
@@ -54,7 +55,7 @@ export const socialLinks = [
 export const experience = [
   {
     id: "outlier",
-    role: "AI Trainer & LLM Evaluator - Coding",
+    role: "AI Trainer & LLM Evaluator — Coding",
     company: "Outlier | Independent Contractor",
     companyUrl: "",
     location: "Remote",
@@ -63,8 +64,7 @@ export const experience = [
     isCurrent: true,
     bullets: [
       "Evaluate AI-generated code for correctness, instruction adherence, and edge-case handling.",
-      "Compare model responses and document technical errors, logical inconsistencies, and solution quality.",
-      "Provide structured technical feedback to support improvements in model-generated programming solutions.",
+      "Compare model responses and deliver structured feedback identifying bugs, logical gaps, and code quality issues.",
     ],
   },
   {
@@ -77,13 +77,14 @@ export const experience = [
     type: "Full-time",
     isCurrent: false,
     bullets: [
-      "Founding engineer - owned end-to-end software architecture, frontend applications, backend APIs, AWS infrastructure, and production deployments.",
-      "Architected and shipped the responsive, high-performance customer-facing web application in Next.js (SSR / SSG) and React, optimizing Core Web Vitals and SEO while integrating via REST APIs and WebSockets.",
-      "Architected and built the platform's multi-tenant backend using a modular monolithic architecture, powering REST APIs, WebSocket integrations, and healthcare data workflows.",
-      "Designed and implemented the migration from AWS HealthLake and DynamoDB to MongoDB, reducing read/write latency while maintaining a FHIR-aligned data model to simplify future migrations to FHIR-based systems.",
-      "Architected platform security to support HIPAA requirements: TLS encryption in transit, AES-256 encryption at rest, automated audit logging, PHI de-identification, and RBAC with MFA via Auth0/Okta.",
-      "Engineered a Redis cache-aside layer for session metadata and hot lookups, cutting primary database load by 50% and holding API latency under 100ms through peak traffic.",
-      "Built and operated AWS infrastructure (ECS, ALB, EC2, S3, CloudFront, Route 53), using Docker for containerization, SST for infrastructure as code, and CI/CD pipelines for automated deployments.",
+      "Founding engineer — owned end-to-end architecture, full-stack development, AWS cloud, and releases.",
+      "Built responsive customer-facing web apps in Next.js (SSR / SSG) and React, optimizing Core Web Vitals and SEO over REST APIs and WebSockets.",
+      "Engineered a multi-tenant backend using a modular monolithic architecture powering REST APIs, WebSockets, and healthcare workflows.",
+      "Integrated Stedi and Availity healthcare APIs to automate real-time insurance eligibility checks and claims.",
+      "Implemented enterprise auth and HIPAA-aligned security using Auth0 Guardian (push MFA), Okta, AWS Cognito, RBAC, TLS/AES-256 encryption, audit logging, and PHI de-identification.",
+      "Migrated AWS HealthLake and DynamoDB to MongoDB, reducing read/write latency while preserving a FHIR-aligned data model.",
+      "Built a Redis cache-aside layer, cutting primary DB load by 50% and holding API latency under 100ms.",
+      "Operated AWS (S3, Cognito, ECS, ALB, EC2, CloudFront, Route 53) using Docker, SST (IaC), and CI/CD pipelines.",
     ],
   },
   {
@@ -96,9 +97,36 @@ export const experience = [
     type: "Freelance",
     isCurrent: false,
     bullets: [
-      "Built and deployed the backend for openstudyai.com, an AI-driven education platform, on a Python/Flask and AWS stack serving a global user base.",
-      "Implemented rate limiting and session caching with Redis to keep read-heavy traffic off the primary database.",
-      "Ran the product end to end, from wireframes to production deployment, and cut monthly AWS spend by 20% through right-sizing and resource cleanup.",
+      "Built and deployed the Python/Flask and AWS backend for openstudyai.com, serving a global user base.",
+      "Added Redis rate limiting and session caching, and reduced monthly AWS spend by 20% through resource optimization.",
+    ],
+  },
+];
+
+// ---- OPEN SOURCE CONTRIBUTIONS ----
+export const openSourceContributions = [
+  {
+    id: "typescript-ai-agents",
+    title: "Open Source Contributor",
+    handle: "@jabhiramreddy-code",
+    projectCategory: "TypeScript & Full-Stack Open Source Projects",
+    platform: "GitHub",
+    period: "Nov 2026 — Present",
+    isCurrent: true,
+    prCount: "Merged PRs",
+    githubUrl: "https://github.com/jabhiramreddy-code",
+    mergedPrsUrl:
+      "https://github.com/search?q=is%3Apr+is%3Amerged+author%3Ajabhiramreddy-code&type=pullrequests",
+    tags: [
+      "TypeScript",
+      "A2A Streaming",
+      "Kanban Concurrency",
+      "AWS S3Storage",
+      "Admin UI",
+    ],
+    bullets: [
+      "Authored and merged pull requests in a TypeScript AI agents platform, fixing backend A2A task streaming/outcome preservation, concurrent Kanban card edits, and provider capability enforcement.",
+      "Improved storage factory test reliability using real AWS S3 integration (S3Storage) and shipped admin/settings UI updates.",
     ],
   },
 ];
@@ -127,7 +155,7 @@ export const skillCategories = [
     id: "frameworks",
     label: "Backend & Frameworks",
     icon: "layers",
-    skills: ["Node.js", "Elysia (Bun)", "Express.js", "FastAPI", "Flask"],
+    skills: ["Node.js", "Elysia (Bun)", "Express.js", "FastAPI", "Flask", "REST APIs", "WebSockets"],
   },
   {
     id: "databases",
@@ -139,13 +167,13 @@ export const skillCategories = [
     id: "cloud",
     label: "Cloud & DevOps",
     icon: "cloud",
-    skills: ["AWS ECS & EC2", "AWS S3 & CloudFront", "Route 53 & ALB", "AWS HealthLake", "Docker", "SST (IaC)", "CI/CD", "Linux"],
+    skills: ["AWS S3 & Cognito", "AWS ECS & EC2", "CloudFront & Route 53", "ALB", "SST (IaC)", "Docker", "CI/CD", "Linux"],
   },
   {
     id: "domain",
-    label: "Architecture & Security",
+    label: "Integrations & Security",
     icon: "shield",
-    skills: ["REST APIs", "WebSockets", "Modular Monolithic Architecture", "Auth0 / Okta", "RBAC", "MFA", "Push Notifications", "HL7 FHIR", "HIPAA"],
+    skills: ["Stedi", "Availity (Claims & Eligibility)", "Auth0 Guardian (Push MFA)", "Okta", "RBAC", "OAuth 2.0", "JWT", "HL7 FHIR", "HIPAA"],
   },
 ];
 
@@ -192,6 +220,7 @@ export const education = [
 export const navLinks = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
+  { id: "github", label: "GitHub" },
   { id: "skills", label: "Skills" },
   { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
